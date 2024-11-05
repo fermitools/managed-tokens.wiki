@@ -1,0 +1,68 @@
+This page details the various configuration options that are available to for the various Managed Tokens executables.
+
+
+# Global configuration
+- `keytabPath`: Default path for kerberos keytabs to be stored.  Can be overridden per service.
+- `kerberosPrincipalPattern`: Default pattern template for kerberos keytab principal.  This pattern is a [Go template](https://pkg.go.dev/text/template) and should use `{{.Account}}` as the placeholder where the account name should be.  Can be overridden per service.
+- `condorCollectorHost`: Default HTCondor collector host. Can be overridden per service.
+- `condorScheddConstraint`: HTCondor constraint to be applied when querying the `condorCollectorHost` for the list of schedds. Can be overridden per service.
+- `vaultServer`: Hostname of the Hashicorp Vault server used to store and retrieve the vault and refresh tokens
+- `serviceCreddVaultTokenPathRoot`: Directory on disk where service-credd-level vault tokens are stored. This is to ensure that each credd always has a valid token stored (see #61 for details).
+- `dbLocation`: The location of the Managed Tokens SQLite database that stores the UIDs for the various configured accounts, and also stores the error counts 
+- `errorCountToSendMessage`: Number of consecutive failures to push a particular service vault token to a node before notifications are sent.  For example, if this number is 3, then upon the 3rd consecutive failure, a notification is sent.
+- `defaultRoleFileDestinationTemplate`: Path on the destination node where the default role file should be installed.  This is a [Go template](https://pkg.go.dev/text/template), and supports any field in the [internal/worker.Config type](https://pkg.go.dev/github.com/fermitools/managed-tokens@v0.15.0/internal/worker#Config).
+- `pingOptions`: Options to use when pinging nodes
+- `fileCopierOptions`: Extra options to give to the fileCopier utility (rsync). 
+- `sshOptions`: Options to use with fileCopier to establish the SSH connection
+- `disableNotifications`: If true, no notifications will be sent globally.  Can be overridden per service.
+
+# Timeouts
+
+				* globalTimeout
+				* kerberosTimeout
+				* vaultstorerTimeout
+				* pingTimeout
+				* pushTimeout
+				* ferryrequestTimeout
+				* dbTimeout
+
+# FERRY config
+				*   host
+				*   port
+				*   caPath
+				*   hostCert
+				*   hostKey
+				*   serviceExperiment
+				*   serviceRole
+				*   serviceKerberosPrincipal
+				*   serviceKeytabPath
+				*   vaultServer
+# Email settings
+				* from
+				* smtpHost
+				* smtpPort
+			# Logfile settings
+				* For each executable
+					* logfile
+					* debugfile
+			# Prometheus settings
+				* host
+				* jobname
+			# Notifications settings
+			    * SLACK_ALERTS_URL
+  				* admin_email
+			# Experiment settings
+				* emails
+				* roles
+					* account
+					* destinationNodes
+					*
+				* Overrides
+					* keytabPath
+					* userPrincipalOverride
+					* desiredUIDOverride
+					* condorCreddHostOverride
+					* condorCollectorHostOverride
+
+
+
