@@ -16,6 +16,7 @@ This page details the various configuration options that are available to for th
 - `sshOptions`: Options to use with fileCopier to establish the SSH connection
 - `disableNotifications`: If true, no notifications will be sent globally.  Can be overridden per service.
 - `devEnvironmentLabel`:  Optional, and should not be used in production.  Defaults to "production", but can be specified here or with environment variable MANAGED_TOKENS_DEV_ENVIRONMENT_LABEL
+- `minTokenLifetime`: If the obtained vault token has less than this time left due to token caching, get a new one.  The value here should be a string that can be parsed using Go's [time.ParseDuration](https://pkg.go.dev/time#ParseDuration).
 
 # timeouts
 
