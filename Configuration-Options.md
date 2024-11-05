@@ -72,9 +72,24 @@ This section deals with connections to the FERRY service.
 ## tracing:
 - `tracing.url`:  Endpoint URL of [OpenTelemetry Trace Collector](https://opentelemetry.io/docs/concepts/signals/traces/) service to send OpenTelemetry Traces to. Optional.
 
-			# Notifications settings
-			    * SLACK_ALERTS_URL
-  				* admin_email
+# notifications
+- `notifications.SLACK_ALERTS_URL`: If configured, abridged notifications can be sent to this Slack webhook endpoint.
+- `notifications.admin_email`: Email to which all notifications are sent so operators are aware of any issues.
+
+# notifications_test:
+Same as above, but used in test runs.
+
+- `notifications_test.SLACK_ALERTS_URL`: See above
+- `notifications_test.admin_email`: See above
+
+# workerType
+Worker-specific configuration
+
+- `workerType.getKerberosTickets.numRetries`: Number of retries allowed for getKerberosTickets worker
+- `workerType.storeAndGetToken.numRetries`: Number of retries allowed for storeAndGetToken worker
+- `workerType.pingAggregator.numRetries`: Number of retries allowed for pingAggregator worker
+- `workerType.pushTokens.numRetries`: Number of retries allowed for pushTokens worker
+
 			# Experiment settings
 				* emails
 				* roles
