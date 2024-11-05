@@ -28,16 +28,21 @@ This page details the various configuration options that are available to for th
 
 
 # FERRY config
-				*   host
-				*   port
-				*   caPath
-				*   hostCert
-				*   hostKey
-				*   serviceExperiment
-				*   serviceRole
-				*   serviceKerberosPrincipal
-				*   serviceKeytabPath
-				*   vaultServer
+
+This section deals with connections to the FERRY service.
+
+- `ferry.host`: The hostname of the FERRY server
+- `ferry.port`: The port on `ferry.host` on which the FERRY service is running
+- `ferry.caPath`: If using host certificate for secure connection to FERRY server: The directory where CA certificates are stored that should be used for HTTP requests to the FERRY server
+- `ferry.hostCert`: If using host certificate for secure connection to FERRY server: The location of said certificate
+- `ferry.hostKey`: If using host certificate for secure connection to FERRY server: The location of the Managed Tokens service host key that corresponds to the `ferry.hostCert`
+- `ferry.serviceExperiment`: If using [WLCG Common](https://zenodo.org/records/3460258#.Y9gB9eLMKJE) JWT (JSON Web Token)  for secure connection to FERRY server: The token issuer for the WLCG Common JWT.
+- `ferry.serviceRole`: If using [WLCG Common](https://zenodo.org/records/3460258#.Y9gB9eLMKJE) JWT (JSON Web Token)  for secure connection to FERRY server: The role for the WLCG Common JWT.
+- `ferry.serviceKerberosPrincipal`: If using [WLCG Common](https://zenodo.org/records/3460258#.Y9gB9eLMKJE) JWT (JSON Web Token)  for secure connection to FERRY server: Kerberos principal for authenticated connection to `ferry.vaultServer`
+- `ferry.serviceKeytabPath`: If using [WLCG Common](https://zenodo.org/records/3460258#.Y9gB9eLMKJE) JWT (JSON Web Token)  for secure connection to FERRY server: The local path where the kerberos keytab is located for creation of a kerberos credential with principal `ferry.serviceKerberosPrincipal`.
+- `ferry.vaultServer`: If using [WLCG Common](https://zenodo.org/records/3460258#.Y9gB9eLMKJE) JWT (JSON Web Token)  for secure connection to FERRY server: The Hashicorp Vault Server to connect to when obtaining the JWT.
+
+
 # Email settings
 				* from
 				* smtpHost
