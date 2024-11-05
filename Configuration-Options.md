@@ -58,10 +58,10 @@ This section deals with connections to the FERRY service.
 - `logs.token-push.debugfile`: Location of  DEBUG-level logfile for `token-push`
 
 
+# prometheus
+- `prometheus.host`: If configured, this is the server of a [prometheus pushgateway](https://prometheus.io/docs/practices/pushing/) to which the executables can push metrics
+- `prometheus.jobname`:  The job name under which prometheus metrics should be pushed to `prometheus.host`.
 
-			# Prometheus settings
-				* host
-				* jobname
 			# Notifications settings
 			    * SLACK_ALERTS_URL
   				* admin_email
