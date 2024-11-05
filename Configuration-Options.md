@@ -16,7 +16,7 @@ This page details the various configuration options that are available to for th
 - `sshOptions`: Options to use with fileCopier to establish the SSH connection
 - `disableNotifications`: If true, no notifications will be sent globally.  Can be overridden per service.
 
-# Timeouts
+# timeouts
 
 - `timeouts.globalTimeout`: All operations must complete before this timeout
 - `timeouts.kerberosTimeout`: Timeout to obtain a kerberos ticket
@@ -27,7 +27,7 @@ This page details the various configuration options that are available to for th
 - `timeouts.dbTimeout`: Timeout for database transactions
 
 
-# FERRY config
+# ferry
 
 This section deals with connections to the FERRY service.
 
@@ -43,10 +43,10 @@ This section deals with connections to the FERRY service.
 - `ferry.vaultServer`: If using [WLCG Common](https://zenodo.org/records/3460258#.Y9gB9eLMKJE) JWT (JSON Web Token)  for secure connection to FERRY server: The Hashicorp Vault Server to connect to when obtaining the JWT.
 
 
-# Email settings
-- `from`: The email address from which all notifications should be sent
-- `smtpHost`: The hostname of the SMTP server to use to send notifications
-- `smtpPort`: The port on which the SMTP server to use to send notifications is listening
+# email
+- `email.from`: The email address from which all notifications should be sent
+- `email.smtpHost`: The hostname of the SMTP server to use to send notifications
+- `email.smtpPort`: The port on which the SMTP server to use to send notifications is listening
 
 
 
