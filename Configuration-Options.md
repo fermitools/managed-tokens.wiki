@@ -49,13 +49,16 @@ This section deals with connections to the FERRY service.
 - `email.smtpPort`: The port on which the SMTP server to use to send notifications is listening
 
 
+# logs
+- `logs.refresh-uids-from-ferry.logfile`: Location of INFO-level logfile for `refresh-uids-from-ferry`
+- `logs.refresh-uids-from-ferry.debugfile`: Location of  DEBUG-level logfile for `refresh-uids-from-ferry`
+- `logs.run-onboarding-managed-tokens.logfile`: Location of INFO-level logfile for `run-onboarding-managed-tokens`
+- `logs.run-onboarding-managed-tokens.debugfile`: Location of  DEBUG-level logfile for `run-onboarding-managed-tokens`
+- `logs.token-push.logfile`: Location of INFO-level logfile for `token-push`
+- `logs.token-push.debugfile`: Location of  DEBUG-level logfile for `token-push`
 
 
 
-			# Logfile settings
-				* For each executable
-					* logfile
-					* debugfile
 			# Prometheus settings
 				* host
 				* jobname
