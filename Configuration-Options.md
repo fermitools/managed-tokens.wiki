@@ -15,6 +15,7 @@ This page details the various configuration options that are available to for th
 - `fileCopierOptions`: Extra options to give to the fileCopier utility (rsync). 
 - `sshOptions`: Options to use with fileCopier to establish the SSH connection
 - `disableNotifications`: If true, no notifications will be sent globally.  Can be overridden per service.
+- `devEnvironmentLabel`:  Optional, and should not be used in production.  Defaults to "production", but can be specified here or with environment variable MANAGED_TOKENS_DEV_ENVIRONMENT_LABEL
 
 # timeouts
 
