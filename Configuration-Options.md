@@ -51,7 +51,9 @@ This section deals with connections to the FERRY service.
 - `email.smtpPort`: The port on which the SMTP server to use to send notifications is listening
 
 
-# logs
+# Observability
+
+## logs
 - `logs.refresh-uids-from-ferry.logfile`: Location of INFO-level logfile for `refresh-uids-from-ferry`
 - `logs.refresh-uids-from-ferry.debugfile`: Location of  DEBUG-level logfile for `refresh-uids-from-ferry`
 - `logs.run-onboarding-managed-tokens.logfile`: Location of INFO-level logfile for `run-onboarding-managed-tokens`
@@ -60,9 +62,15 @@ This section deals with connections to the FERRY service.
 - `logs.token-push.debugfile`: Location of  DEBUG-level logfile for `token-push`
 
 
-# prometheus
+## prometheus
 - `prometheus.host`: If configured, this is the server of a [prometheus pushgateway](https://prometheus.io/docs/practices/pushing/) to which the executables can push metrics
 - `prometheus.jobname`:  The job name under which prometheus metrics should be pushed to `prometheus.host`.
+
+## loki
+- `loki.host`: Hostname of [Grafana Loki](https://grafana.com/oss/loki/) instance to send INFO and higher-level logs. Optional.
+
+## tracing:
+- `tracing.url`:  Endpoint URL of [OpenTelemetry Trace Collector](https://opentelemetry.io/docs/concepts/signals/traces/) service to send OpenTelemetry Traces to. Optional.
 
 			# Notifications settings
 			    * SLACK_ALERTS_URL
