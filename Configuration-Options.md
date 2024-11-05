@@ -90,18 +90,22 @@ Worker-specific configuration
 - `workerType.pingAggregator.numRetries`: Number of retries allowed for pingAggregator worker
 - `workerType.pushTokens.numRetries`: Number of retries allowed for pushTokens worker
 
-			# Experiment settings
-				* emails
-				* roles
-					* account
-					* destinationNodes
-					*
-				* Overrides
-					* keytabPath
-					* userPrincipalOverride
-					* desiredUIDOverride
-					* condorCreddHostOverride
-					* condorCollectorHostOverride
+
+# experiment
+- `experiment.<experiment>.emails`: List of email addresses to which notifications will be sent if there is an error in pushing tokens
+- `experiment.<experiment>.experimentOverride`: If <experiment> is different than the actual token issuer, give the token issuer name here.
+- `experiment.<experiment>.roles.<role>.account`: Username that should be used to push token to `experiment.<experiment>.roles.<role>.destinationNodes`.
+- `experiment.<experiment>.roles.<role>.destinationNodes`: List of hosts where vault token will be pushed
+- `experiment.<experiment>.roles.<role>.keytabPathOverride`: Set kerberos keytab path, regardless of the global `keytabPath` setting
+- `experiment.<experiment>.roles.<role>.userPrincipalOverride`: Set kerberos principal to be used when generating kerberos credential from `experiment.<experiment>.roles.<role>.keytabPathOverride`
+- `experiment.<experiment>.roles.<role>.desiredUIDOverride`: Set UID that should be used when installing token on `experiment.<experiment>.roles.<role>.destinationNodes`
+- `experiment.<experiment>.roles.<role>.condorCollectorHostOverride`: Set HTCondor collector that should be queried to get schedds/credds
+- `experiment.<experiment>.roles.<role>.condorCreddHostOverride`: Set HTCondor credd
+- `experiment.<experiment>.roles.<role>.defaultRoleFileDestinationTemplateOverride`: Overrides the global `defaultRoleFileDestinationTemplate` template for the destination path of the default role file
+- `experiment.<experiment>.roles.<role>.disableNotificationsOverride`: Overrides `disableNotifications`. If true, no notifications will be sent for this role
+
+
+
 
 
 
