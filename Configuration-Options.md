@@ -44,9 +44,14 @@ This section deals with connections to the FERRY service.
 
 
 # Email settings
-				* from
-				* smtpHost
-				* smtpPort
+- `from`: The email address from which all notifications should be sent
+- `smtpHost`: The hostname of the SMTP server to use to send notifications
+- `smtpPort`: The port on which the SMTP server to use to send notifications is listening
+
+
+
+
+
 			# Logfile settings
 				* For each executable
 					* logfile
