@@ -18,13 +18,14 @@ This page details the various configuration options that are available to for th
 
 # Timeouts
 
-				* globalTimeout
-				* kerberosTimeout
-				* vaultstorerTimeout
-				* pingTimeout
-				* pushTimeout
-				* ferryrequestTimeout
-				* dbTimeout
+- `timeouts.globalTimeout`: All operations must complete before this timeout
+- `timeouts.kerberosTimeout`: Timeout to obtain a kerberos ticket
+- `timeouts.vaultstorerTimeout`: Timeout to obtain a vault token from the Hashicorp Vault and store it on the HTCondor Credd
+- `timeouts.pingTimeout`: Timeout to ping an intended destination node
+- `timeouts.pushTimeout`: Timeout to push a file to an intended destination node
+- `timeouts.ferryrequestTimeout`: Timeout to contact the FERRY webserver
+- `timeouts.dbTimeout`: Timeout for database transactions
+
 
 # FERRY config
 				*   host
