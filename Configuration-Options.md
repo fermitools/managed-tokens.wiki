@@ -103,7 +103,7 @@ Worker-specific configuration
 - `experiment.<experiment>.roles.<role>.condorCreddHostOverride`: Set HTCondor credd
 - `experiment.<experiment>.roles.<role>.defaultRoleFileDestinationTemplateOverride`: Overrides the global `defaultRoleFileDestinationTemplate` template for the destination path of the default role file
 - `experiment.<experiment>.roles.<role>.disableNotificationsOverride`: Overrides `disableNotifications`. If true, no notifications will be sent for this role
-
+- `experiment.<experiment>.roles.<role>.tokenGetterOverride`: Overrides the default token getter, which will get a vault token and store it in a condor credd (using `condor_vault_storer`).  Valid options are currently `"storeAndGetToken"` (the default, which runs `condor_vault_storer`), or `"getToken"`, which only obtains a vault token (using `htgettoken`).
 
 
 
