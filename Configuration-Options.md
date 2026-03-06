@@ -1,5 +1,40 @@
 This page details the various configuration options that are available to for the various Managed Tokens executables.
 
+# CLI Flags
+
+## `token-push`
+
+```
+      --admin string            Override the config file admin email
+  -c, --configfile string       Specify alternate config file
+      --disable-notifications   Turn off all notifications for this run
+      --dont-notify             Same as --disable-notifications
+  -e, --experiment string       Name of single experiment to push tokens
+      --list-services           List all configured services in config file
+      --no-cache                Disable caching of vault tokens for all services during current run
+      --no-loki                 Disable sending logs to Loki (should only be used in testing or temporary debugging)
+  -p, --push-tokens             Push tokens to nodes after onboarding a service. If -r/--run-onboarding is set, this flag must be set to push tokens.  Otherwise, it is ignored
+  -r, --run-onboarding          Run onboarding for a given service.  Must be used with -s/--service, optionally can be used with -p/--push-tokens
+  -s, --service string          Service to obtain and push vault tokens for.  Must be of the form experiment_role, e.g. dune_production
+  -t, --test                    Test mode.  Obtain vault tokens but don't push them to nodes
+  -v, --verbose                 Turn on verbose mode
+      --version                 Version of Managed Tokens library
+```
+
+## `refresh-uids-from-ferry`
+
+```
+      --admin string            Override the config file admin email
+      --authmethod string       Choose method for authentication to FERRY.  Currently-supported choices are "tls" and "jwt" (default "tls")
+  -c, --configfile string       Specify alternate config file
+      --disable-notifications   Do not send admin notifications
+      --dont-notify             Same as --disable-notifications
+      --no-loki                 Disable sending logs to Loki (should only be used in testing or temporary debugging)
+  -t, --test                    Test mode.  Query FERRY, but do not make any database changes
+  -v, --verbose                 Turn on verbose mode
+      --version                 Version of Managed Tokens library
+```
+
 
 # Global configuration
 - `keytabPath`: Default path for kerberos keytabs to be stored.  Can be overridden per service.
