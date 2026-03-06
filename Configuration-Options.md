@@ -17,6 +17,7 @@ This page details the various configuration options that are available to for th
 - `disableNotifications`: If true, no notifications will be sent globally.  Can be overridden per service.
 - `devEnvironmentLabel`:  Optional, and should not be used in production.  Defaults to "production", but can be specified here or with environment variable MANAGED_TOKENS_DEV_ENVIRONMENT_LABEL
 - `minTokenLifetime`: If the obtained vault token has less than this time left due to token caching, get a new one.  The value here should be a string that can be parsed using Go's [time.ParseDuration](https://pkg.go.dev/time#ParseDuration).
+- `noCache`: Forces `token-push` to re-store vault tokens in the relevant condor credds for all experiments (pre-v0.18.0 default behavior).
 
 # timeouts
 
@@ -104,8 +105,4 @@ Worker-specific configuration
 - `experiment.<experiment>.roles.<role>.defaultRoleFileDestinationTemplateOverride`: Overrides the global `defaultRoleFileDestinationTemplate` template for the destination path of the default role file
 - `experiment.<experiment>.roles.<role>.disableNotificationsOverride`: Overrides `disableNotifications`. If true, no notifications will be sent for this role
 - `experiment.<experiment>.roles.<role>.tokenGetterOverride`: Overrides the default token getter, which will get a vault token and store it in a condor credd (using `condor_vault_storer`).  Valid options are currently `"storeAndGetToken"` (the default, which runs `condor_vault_storer`), or `"getToken"`, which only obtains a vault token (using `htgettoken`).
-
-
-
-
-
+- `experiment.<experiment>.roles.<role>.noCacheOverride`: Forces `token-push` to re-store vault tokens in the relevant condor credds for this experiment/role combination.
